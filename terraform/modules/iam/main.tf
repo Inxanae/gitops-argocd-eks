@@ -29,6 +29,9 @@ resource "aws_iam_role_policy_attachment" "ecr" {
   policy_arn = "arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryReadOnly"
   role       = aws_iam_role.eks_node.name
 }
-variable "project_name" {}; variable "environment" {}
+
+variable "project_name" {}
+variable "environment" {}
+
 output "eks_role_arn"  { value = aws_iam_role.eks_cluster.arn }
 output "node_role_arn" { value = aws_iam_role.eks_node.arn }

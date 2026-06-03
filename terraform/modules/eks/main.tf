@@ -25,10 +25,17 @@ resource "aws_eks_node_group" "workers" {
   labels = { role = "worker", environment = var.environment }
 }
 
-variable "project_name" {}; variable "environment" {}; variable "vpc_id" {}
+variable "project_name" {}
+variable "environment" {}
+variable "vpc_id" {}
 variable "private_subnets" { type = list(string) }
-variable "cluster_version" {}; variable "node_instance_type" {}
-variable "desired_nodes" {}; variable "min_nodes" {}; variable "max_nodes" {}
-variable "eks_role_arn" {}; variable "node_role_arn" {}
+variable "cluster_version" {}
+variable "node_instance_type" {}
+variable "desired_nodes" {}
+variable "min_nodes" {}
+variable "max_nodes" {}
+variable "eks_role_arn" {}
+variable "node_role_arn" {}
+
 output "cluster_name"     { value = aws_eks_cluster.main.name }
 output "cluster_endpoint" { value = aws_eks_cluster.main.endpoint }

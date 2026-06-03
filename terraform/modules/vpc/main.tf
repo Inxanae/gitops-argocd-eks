@@ -52,7 +52,10 @@ resource "aws_route_table_association" "private" {
   route_table_id = aws_route_table.private.id
 }
 
-variable "project_name" {}; variable "environment" {}; variable "cidr_block" {}
+variable "project_name" {}
+variable "environment" {}
+variable "cidr_block" {}
+
 output "vpc_id"              { value = aws_vpc.main.id }
 output "private_subnet_ids"  { value = aws_subnet.private[*].id }
 output "public_subnet_ids"   { value = aws_subnet.public[*].id }
