@@ -1,0 +1,8 @@
+apiVersion: v2
+name: microservice-app
+description: Generic microservice Helm chart
+version: 0.1.0
+appVersion: "1.0.0"
+maintainers:
+  - name: Vignesh V
+    email: vignesh.vellaidurai@gmail.com

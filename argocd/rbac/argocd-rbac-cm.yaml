@@ -1,0 +1,19 @@
+# RBAC - Author: Vignesh V
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: argocd-rbac-cm
+  namespace: argocd
+data:
+  policy.default: role:readonly
+  policy.csv: |
+    p, role:admin, applications, *, */*, allow
+    p, role:admin, clusters, *, *, allow
+    p, role:admin, repositories, *, *, allow
+    p, role:developer, applications, get, */*, allow
+    p, role:developer, applications, sync, dev/*, allow
+    p, role:developer, applications, sync, staging/*, allow
+    p, role:ops, applications, *, */*, allow
+    g, platform-admins, role:admin
+    g, developers, role:developer
+    g, sre-team, role:ops

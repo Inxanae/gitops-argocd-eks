@@ -1,0 +1,38 @@
+# ApplicationSet - multi-env - Author: Vignesh V
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: microservice-appset
+  namespace: argocd
+spec:
+  generators:
+    - list:
+        elements:
+          - env: dev
+            namespace: development
+            values: values-dev.yaml
+          - env: staging
+            namespace: staging
+            values: values-staging.yaml
+          - env: prod
+            namespace: production
+            values: values-prod.yaml
+  template:
+    metadata:
+      name: 'microservice-{{env}}'
+    spec:
+      project: microservices
+      source:
+        repoURL: https://github.com/your-username/gitops-argocd-eks
+        targetRevision: HEAD
+        path: helm/microservice-app
+        helm:
+          valueFiles: ['{{values}}']
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: '{{namespace}}'
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+        syncOptions: [CreateNamespace=true]
